@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "council-ai",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "council-ai-db",
+      "database_id": "0fcbe11f-51ca-4d97-9ac0-5f38dd5dc2d3"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "5f657d95243c4e44948bcf4238875f26"
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "APP_NAME": "Council AI",
+    "FREE_DAILY_NEURON_LIMIT": "10000",
+    "RESERVED_JUDGE_NEURONS": "1800",
+    "PER_USER_DAILY_NEURON_LIMIT": "2500",
+    "GOOGLE_REDIRECT_PATH": "/auth/google/callback"
+  }
+}

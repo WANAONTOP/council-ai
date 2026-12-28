@@ -1,26 +1,189 @@
 @import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
+@import "@xyflow/react/dist/style.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="dark"] {
+  --bg: #09090b;
+  --sidebar: #101012;
+  --card: #18181b;
+  --card-hover: #1f1f24;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --secondary: #6366f1;
+  --accent: #22d3ee;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #f43f5e;
+  --text: #fafafa;
+  --muted: #a1a1aa;
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --sidebar: #f1f5f9;
+  --card: #ffffff;
+  --card-hover: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --secondary: #4f46e5;
+  --accent: #0891b2;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #e11d48;
+  --text: #09090b;
+  --muted: #52525b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.4);
+}
+
+/* Safe Markdown styling */
+.council-prose {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.council-prose h1,
+.council-prose h2,
+.council-prose h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1em;
+  margin-bottom: 0.4em;
+  color: var(--text);
+}
+.council-prose h3 {
+  font-size: 1rem;
+}
+.council-prose p {
+  margin: 0.45em 0;
+}
+.council-prose ul,
+.council-prose ol {
+  margin: 0.45em 0;
+  padding-left: 1.35em;
+}
+.council-prose ul {
+  list-style-type: disc;
+}
+.council-prose ol {
+  list-style-type: decimal;
+}
+.council-prose li {
+  margin: 0.22em 0;
+}
+.council-prose blockquote {
+  border-left: 2px solid var(--primary);
+  padding-left: 0.85em;
+  color: var(--muted);
+  margin: 0.6em 0;
+  font-style: italic;
+}
+.council-prose code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.83em;
+  background: rgba(139, 92, 246, 0.14);
+  padding: 0.12em 0.35em;
+  border-radius: 5px;
+}
+.council-prose pre {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85em 1em;
+  overflow-x: auto;
+  margin: 0.7em 0;
+}
+.council-prose pre code {
+  background: transparent;
+  padding: 0;
+}
+.council-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.7em 0;
+  font-size: 0.84rem;
+}
+.council-prose th,
+.council-prose td {
+  border: 1px solid var(--border);
+  padding: 0.45em 0.65em;
+  text-align: left;
+}
+.council-prose th {
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 600;
+}
+.council-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
